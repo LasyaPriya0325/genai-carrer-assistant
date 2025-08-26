@@ -1,0 +1,37 @@
+from flask import Flask, request, jsonify
+
+app = Flask(_name_)
+
+# Dummy career recommendations
+def recommend_career(grades, skills, interests):
+    if "coding" in skills.lower():
+        return "Software Developer / Data Scientist"
+    elif "design" in interests.lower():
+        return "UI/UX Designer"
+    elif "communication" in skills.lower():
+        return "Digital Marketing / Sales"
+    else:
+        return "General Career Guidance (Explore multiple fields)"
+
+@app.route("/")
+def home():
+    return {"message": "Welcome to JobAI Career Mentor API"}
+
+@app.route("/recommend", methods=["POST"])
+def recommend():
+    data = request.get_json()
+    grades = data.get("grades", "")
+    skills = data.get("skills", "")
+    interests = data.get("interests", "")
+    
+    career = recommend_career(grades, skills, interests)
+    
+    return jsonify({
+        "career_recommendation": career,
+        "training_program": "Skill India / PMKVY Suggested",
+        "resume_tip": "Highlight your top 3 skills in the resume.",
+        "interview_tip": "Practice common HR + technical questions."
+    })
+if _name_ == "_main_":
+    app.run(debug=True)
+
